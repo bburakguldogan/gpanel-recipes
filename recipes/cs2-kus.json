@@ -4,7 +4,7 @@
   "name": "CS2 — kus Mod Paketi",
   "description": "kus/cs2-modded-server: 30+ oyun modu (Deathmatch, Retake, Surf, Bhop, KZ, GunGame, 1v1, Saklambaç...). Mod; panelden veya yetkililerin !mode komutuyla değişir, oyuncu oylamasıyla değişmez.",
   "game": "cs2",
-  "version": "2026.11.29.3",
+  "version": "2026.11.29.4",
   "author": "gpanel",
   "steam": {
     "app_id": 730,
@@ -123,6 +123,104 @@
         "custom_files",
         "persist"
       ]
+    },
+    {
+      "op": "download",
+      "url": "https://github.com/daffyyyy/CS2-SimpleAdmin/releases/download/build-1.9.1/CS2-SimpleAdmin-1.9.1.zip",
+      "to": "tmp/simpleadmin.zip"
+    },
+    {
+      "op": "download",
+      "url": "https://github.com/NickFox007/MenuManagerCS2/releases/download/1.4.1/MenuManager.zip",
+      "to": "tmp/menumanager.zip"
+    },
+    {
+      "op": "download",
+      "url": "https://github.com/NickFox007/PlayerSettingsCS2/releases/download/0.9.4/PlayerSettings.zip",
+      "to": "tmp/playersettings.zip"
+    },
+    {
+      "op": "download",
+      "url": "https://github.com/NickFox007/AnyBaseLibCS2/releases/download/0.9.4/AnyBaseLib.zip",
+      "to": "tmp/anybaselib.zip"
+    },
+    {
+      "op": "extract",
+      "from": "tmp/simpleadmin.zip",
+      "to": "tmp/simpleadmin"
+    },
+    {
+      "op": "extract",
+      "from": "tmp/menumanager.zip",
+      "to": "tmp/menumanager"
+    },
+    {
+      "op": "extract",
+      "from": "tmp/playersettings.zip",
+      "to": "tmp/playersettings"
+    },
+    {
+      "op": "extract",
+      "from": "tmp/anybaselib.zip",
+      "to": "tmp/anybaselib"
+    },
+    {
+      "op": "copy",
+      "from": "tmp/simpleadmin/counterstrikesharp",
+      "to": "game/csgo/addons/counterstrikesharp",
+      "exclude": [
+        "*.pdb"
+      ]
+    },
+    {
+      "op": "copy",
+      "from": "tmp/menumanager/addons",
+      "to": "game/csgo/addons",
+      "exclude": [
+        "*.pdb"
+      ]
+    },
+    {
+      "op": "copy",
+      "from": "tmp/playersettings/addons",
+      "to": "game/csgo/addons",
+      "exclude": [
+        "*.pdb"
+      ]
+    },
+    {
+      "op": "copy",
+      "from": "tmp/anybaselib/addons",
+      "to": "game/csgo/addons",
+      "exclude": [
+        "*.pdb"
+      ]
+    },
+    {
+      "op": "mkdir",
+      "paths": [
+        "tmp/simpleadmin-config",
+        "game/csgo/addons/counterstrikesharp/configs/plugins/CS2-SimpleAdmin"
+      ]
+    },
+    {
+      "op": "write",
+      "path": "tmp/simpleadmin-config/CS2-SimpleAdmin.json",
+      "content": "{\n  \"DatabaseConfig\": {\n    \"DatabaseType\": \"SQLite\",\n    \"SqliteFilePath\": \"../../../../../../persist/cs2-simpleadmin.sqlite\"\n  }\n}\n"
+    },
+    {
+      "op": "copy",
+      "from": "tmp/simpleadmin-config",
+      "to": "game/csgo/addons/counterstrikesharp/configs/plugins/CS2-SimpleAdmin",
+      "overwrite": false
+    },
+    {
+      "op": "json_set",
+      "path": "game/csgo/addons/counterstrikesharp/configs/plugins/CS2-SimpleAdmin/CS2-SimpleAdmin.json",
+      "set": {
+        "DatabaseConfig.DatabaseType": "SQLite",
+        "DatabaseConfig.SqliteFilePath": "../../../../../../persist/cs2-simpleadmin.sqlite"
+      }
     },
     {
       "op": "delete",
