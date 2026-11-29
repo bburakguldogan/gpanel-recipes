@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "slug": "discord-utilities",
+  "name": "Discord bağlantısı",
+  "plugin": "DiscordUtilities",
+  "category": "topluluk",
+  "summary": "Sunucu durumunu, sohbeti ve raporları Discord kanalına aktarır; Discord–oyun hesap eşleştirme.",
+  "description": "Discord botu üzerinden sunucu durum mesajı, oyun içi sohbet aktarımı, oyuncu raporları ve hesap eşleştirme. Bot anahtarı eklenti ayarlarından girilir.",
+  "author": "NockyCZ",
+  "homepage": "https://github.com/NockyCZ/CS2-Discord-Utilities",
+  "version": "v2.2.0",
+  "game": "cs2",
+  "depends": [],
+  "install": [
+    {
+      "op": "download",
+      "url": "https://github.com/NockyCZ/CS2-Discord-Utilities/releases/download/v2.2.0/DiscordUtilities.zip",
+      "to": "tmp/market/discord-utilities/paket.zip"
+    },
+    {
+      "op": "extract",
+      "from": "tmp/market/discord-utilities/paket.zip",
+      "to": "tmp/market/discord-utilities/x"
+    },
+    {
+      "op": "copy",
+      "from": "tmp/market/discord-utilities/x/plugins",
+      "to": "game/csgo/addons/counterstrikesharp/plugins",
+      "exclude": [
+        "*.pdb"
+      ]
+    },
+    {
+      "op": "copy",
+      "from": "tmp/market/discord-utilities/x/shared",
+      "to": "game/csgo/addons/counterstrikesharp/shared",
+      "exclude": [
+        "*.pdb"
+      ]
+    },
+    {
+      "op": "delete",
+      "paths": [
+        "tmp/market/discord-utilities"
+      ]
+    }
+  ],
+  "uninstall": [
+    {
+      "op": "delete",
+      "paths": [
+        "game/csgo/addons/counterstrikesharp/plugins/DiscordUtilities",
+        "game/csgo/addons/counterstrikesharp/plugins/disabled/DiscordUtilities"
+      ]
+    }
+  ]
+}

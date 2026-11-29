@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "slug": "custom-commands",
+  "name": "Özel sohbet komutları",
+  "plugin": "CustomCommands",
+  "category": "topluluk",
+  "summary": "!discord, !site, !kurallar gibi kendi sohbet komutlarını oluştur.",
+  "description": "Komutlar eklenti klasöründeki JSON dosyalarıyla tanımlanır: komut adı, yanıt metni, renkler ve hangi yetkinin kullanabileceği.",
+  "author": "HerrMagiic",
+  "homepage": "https://github.com/HerrMagiic/CSS-CreateCustomCommands",
+  "version": "v3.0.1",
+  "game": "cs2",
+  "depends": [],
+  "install": [
+    {
+      "op": "download",
+      "url": "https://github.com/HerrMagiic/CSS-CreateCustomCommands/releases/download/v3.0.1/CustomCommands.zip",
+      "to": "tmp/market/custom-commands/paket.zip"
+    },
+    {
+      "op": "extract",
+      "from": "tmp/market/custom-commands/paket.zip",
+      "to": "tmp/market/custom-commands/x"
+    },
+    {
+      "op": "copy",
+      "from": "tmp/market/custom-commands/x",
+      "to": "game/csgo/addons/counterstrikesharp/plugins/CustomCommands",
+      "exclude": [
+        "*.pdb"
+      ]
+    },
+    {
+      "op": "delete",
+      "paths": [
+        "tmp/market/custom-commands"
+      ]
+    }
+  ],
+  "uninstall": [
+    {
+      "op": "delete",
+      "paths": [
+        "game/csgo/addons/counterstrikesharp/plugins/CustomCommands",
+        "game/csgo/addons/counterstrikesharp/plugins/disabled/CustomCommands"
+      ]
+    }
+  ]
+}

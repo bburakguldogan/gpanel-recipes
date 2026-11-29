@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "slug": "k4-system",
+  "name": "Rütbe, seviye ve istatistik",
+  "plugin": "K4-System",
+  "category": "istatistik",
+  "summary": "Oyunculara puan, rütbe ve seviye sistemi; öldürme/ölüm istatistikleri ve oynama süresi.",
+  "description": "Oyuncular maç içi performanslarıyla puan kazanır ve rütbe atlar. !rank, !top, !stats komutları; istatistikler sunucu veritabanında tutulur.",
+  "author": "K4ryuu, karola3vax",
+  "homepage": "https://github.com/karola3vax/K4-System",
+  "version": "v8.1.1",
+  "game": "cs2",
+  "depends": [],
+  "install": [
+    {
+      "op": "download",
+      "url": "https://github.com/karola3vax/K4-System/releases/download/v8.1.1/K4-System-v8.1.1.zip",
+      "to": "tmp/market/k4-system/paket.zip"
+    },
+    {
+      "op": "extract",
+      "from": "tmp/market/k4-system/paket.zip",
+      "to": "tmp/market/k4-system/x"
+    },
+    {
+      "op": "copy",
+      "from": "tmp/market/k4-system/x/plugins",
+      "to": "game/csgo/addons/counterstrikesharp/plugins",
+      "exclude": [
+        "*.pdb"
+      ]
+    },
+    {
+      "op": "delete",
+      "paths": [
+        "tmp/market/k4-system"
+      ]
+    }
+  ],
+  "uninstall": [
+    {
+      "op": "delete",
+      "paths": [
+        "game/csgo/addons/counterstrikesharp/plugins/K4-System",
+        "game/csgo/addons/counterstrikesharp/plugins/disabled/K4-System"
+      ]
+    }
+  ]
+}

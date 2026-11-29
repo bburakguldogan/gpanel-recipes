@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "slug": "cs2-tags",
+  "name": "Etiketler ve sohbet renkleri",
+  "plugin": "CS2-Tags",
+  "category": "sohbet",
+  "summary": "Yetkili, VIP gibi rütbelere sohbette ve skor tablosunda etiket ve renk verir.",
+  "description": "Panelin Yetkililer sayfasındaki etiket ayarları bu eklentiyle çalışır. SteamID ya da yetki bayrağına göre sohbet öneki, isim rengi ve skor tablosu etiketi tanımlanır.",
+  "author": "daffyyyy",
+  "homepage": "https://github.com/daffyyyy/CS2-Tags",
+  "version": "build-37",
+  "game": "cs2",
+  "depends": [],
+  "install": [
+    {
+      "op": "download",
+      "url": "https://github.com/daffyyyy/CS2-Tags/releases/download/build-37/CS2-Tags.zip",
+      "to": "tmp/market/cs2-tags/paket.zip"
+    },
+    {
+      "op": "extract",
+      "from": "tmp/market/cs2-tags/paket.zip",
+      "to": "tmp/market/cs2-tags/x"
+    },
+    {
+      "op": "copy",
+      "from": "tmp/market/cs2-tags/x/CS2-Tags",
+      "to": "game/csgo/addons/counterstrikesharp/plugins/CS2-Tags",
+      "exclude": [
+        "*.pdb"
+      ]
+    },
+    {
+      "op": "delete",
+      "paths": [
+        "tmp/market/cs2-tags"
+      ]
+    }
+  ],
+  "uninstall": [
+    {
+      "op": "delete",
+      "paths": [
+        "game/csgo/addons/counterstrikesharp/plugins/CS2-Tags",
+        "game/csgo/addons/counterstrikesharp/plugins/disabled/CS2-Tags"
+      ]
+    }
+  ]
+}

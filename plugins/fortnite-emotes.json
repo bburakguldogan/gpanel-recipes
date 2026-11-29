@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "slug": "fortnite-emotes",
+  "name": "Dans ve emote",
+  "plugin": "FortniteEmotesNDances",
+  "category": "eglence",
+  "summary": "Oyunculara !emote ve !dance komutlarıyla dans ve hareket animasyonları.",
+  "description": "Menüden seçilen dans ve emote animasyonları; süre, bekleme ve yetki ayarları eklenti ayar dosyasından değiştirilir.",
+  "author": "Cruze03",
+  "homepage": "https://github.com/Cruze03/FortniteEmotesNDances",
+  "version": "v1.1.8",
+  "game": "cs2",
+  "depends": [],
+  "install": [
+    {
+      "op": "download",
+      "url": "https://github.com/Cruze03/FortniteEmotesNDances/releases/download/v1.1.8/FortniteEmotesNDances_v1.1.8.zip",
+      "to": "tmp/market/fortnite-emotes/paket.zip"
+    },
+    {
+      "op": "extract",
+      "from": "tmp/market/fortnite-emotes/paket.zip",
+      "to": "tmp/market/fortnite-emotes/x"
+    },
+    {
+      "op": "copy",
+      "from": "tmp/market/fortnite-emotes/x/FortniteEmotesNDances/plugins",
+      "to": "game/csgo/addons/counterstrikesharp/plugins",
+      "exclude": [
+        "*.pdb"
+      ]
+    },
+    {
+      "op": "copy",
+      "from": "tmp/market/fortnite-emotes/x/FortniteEmotesNDances/gamedata",
+      "to": "game/csgo/addons/counterstrikesharp/gamedata",
+      "exclude": [
+        "*.pdb"
+      ]
+    },
+    {
+      "op": "copy",
+      "from": "tmp/market/fortnite-emotes/x/FortniteEmotesNDances/configs",
+      "to": "game/csgo/addons/counterstrikesharp/configs",
+      "exclude": [
+        "*.pdb"
+      ],
+      "overwrite": false
+    },
+    {
+      "op": "delete",
+      "paths": [
+        "tmp/market/fortnite-emotes"
+      ]
+    }
+  ],
+  "uninstall": [
+    {
+      "op": "delete",
+      "paths": [
+        "game/csgo/addons/counterstrikesharp/plugins/FortniteEmotesNDances",
+        "game/csgo/addons/counterstrikesharp/plugins/disabled/FortniteEmotesNDances"
+      ]
+    }
+  ]
+}

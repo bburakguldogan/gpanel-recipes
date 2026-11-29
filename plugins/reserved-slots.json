@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "slug": "reserved-slots",
+  "name": "Ayrılmış slot (VIP girişi)",
+  "plugin": "ReservedSlots",
+  "category": "yonetim",
+  "summary": "Sunucu doluyken yetkililerin ve VIP oyuncuların girebilmesi için yer açar.",
+  "description": "Sunucu dolduğunda belirli yetki bayrağına sahip oyuncu bağlanırsa, ayara göre en düşük öncelikli oyuncu atılarak yer açılır.",
+  "author": "NockyCZ",
+  "homepage": "https://github.com/NockyCZ/CS2-ReservedSlots",
+  "version": "v1.1.1",
+  "game": "cs2",
+  "depends": [],
+  "install": [
+    {
+      "op": "download",
+      "url": "https://github.com/NockyCZ/CS2-ReservedSlots/releases/download/v1.1.1/ReservedSlots.zip",
+      "to": "tmp/market/reserved-slots/paket.zip"
+    },
+    {
+      "op": "extract",
+      "from": "tmp/market/reserved-slots/paket.zip",
+      "to": "tmp/market/reserved-slots/x"
+    },
+    {
+      "op": "copy",
+      "from": "tmp/market/reserved-slots/x/ReservedSlots",
+      "to": "game/csgo/addons/counterstrikesharp/plugins/ReservedSlots",
+      "exclude": [
+        "*.pdb"
+      ]
+    },
+    {
+      "op": "delete",
+      "paths": [
+        "tmp/market/reserved-slots"
+      ]
+    }
+  ],
+  "uninstall": [
+    {
+      "op": "delete",
+      "paths": [
+        "game/csgo/addons/counterstrikesharp/plugins/ReservedSlots",
+        "game/csgo/addons/counterstrikesharp/plugins/disabled/ReservedSlots"
+      ]
+    }
+  ]
+}

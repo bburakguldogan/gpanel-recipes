@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "slug": "afk-manager",
+  "name": "AFK yönetimi",
+  "plugin": "afkmanager",
+  "category": "yonetim",
+  "summary": "Hareketsiz oyuncuları uyarır, izleyiciye alır ya da sunucudan atar.",
+  "description": "Belirlenen süre boyunca hareket etmeyen oyuncular önce uyarılır, sonra izleyiciye alınır veya atılır. Süreler ve yetkili muafiyeti ayarlanabilir.",
+  "author": "Ayrton09",
+  "homepage": "https://github.com/Ayrton09/afkmanager",
+  "version": "v1.2.3",
+  "game": "cs2",
+  "depends": [],
+  "install": [
+    {
+      "op": "download",
+      "url": "https://github.com/Ayrton09/afkmanager/releases/download/v1.2.3/afkmanager-v1.2.3.zip",
+      "to": "tmp/market/afk-manager/paket.zip"
+    },
+    {
+      "op": "extract",
+      "from": "tmp/market/afk-manager/paket.zip",
+      "to": "tmp/market/afk-manager/x"
+    },
+    {
+      "op": "copy",
+      "from": "tmp/market/afk-manager/x/afkmanager",
+      "to": "game/csgo/addons/counterstrikesharp/plugins/afkmanager",
+      "exclude": [
+        "*.pdb"
+      ]
+    },
+    {
+      "op": "delete",
+      "paths": [
+        "tmp/market/afk-manager"
+      ]
+    }
+  ],
+  "uninstall": [
+    {
+      "op": "delete",
+      "paths": [
+        "game/csgo/addons/counterstrikesharp/plugins/afkmanager",
+        "game/csgo/addons/counterstrikesharp/plugins/disabled/afkmanager"
+      ]
+    }
+  ]
+}
