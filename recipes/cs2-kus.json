@@ -4,7 +4,7 @@
   "name": "CS2 — kus Mod Paketi",
   "description": "kus/cs2-modded-server: 30+ oyun modu (Deathmatch, Retake, Surf, Bhop, KZ, GunGame, 1v1, Saklambaç...). Mod; panelden veya yetkililerin !mode komutuyla değişir, oyuncu oylamasıyla değişmez.",
   "game": "cs2",
-  "version": "2026.11.29.2",
+  "version": "2026.11.29.3",
   "author": "gpanel",
   "steam": {
     "app_id": 730,

@@ -13,4 +13,4 @@ paketlere atar, müşteri sunucu kurarken tarif seçer. Format: `espor-panel/doc
 - Yeni tarif eklerken `version` alanını güncelleyin; panel sürüm değişikliğini "güncelleme var" olarak gösterir.
 
 ## assets/
-- `PanelBridge/`: panelin canlı oyuncu listesi için CounterStrikeSharp eklentisi (kaynak: gpanel deposu `cs2-plugin/PanelBridge`). 5 sn'de bir `persist/panel/players.json` yazar.
+- `PanelBridge/`: panelin canlı oyuncu listesi için CounterStrikeSharp eklentisi (kaynak: gpanel deposu `cs2-plugin/PanelBridge`). 5 sn'de bir `persist/panel/players.json`, ayrıca bağlantı/ayrılma/sohbet/harita olaylarını `persist/panel/events-YYYYMMDD.jsonl` dosyasına yazar (IP kaydetmez, 14 gün saklar).
