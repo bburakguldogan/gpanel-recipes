@@ -2,9 +2,9 @@
   "format": 1,
   "slug": "cs2-kus",
   "name": "CS2 — kus Mod Paketi",
-  "description": "20+ oyun modu (Deathmatch, Retake, Surf, Bhop, KZ, GunGame, 1v1, Saklambaç...). GameModeManager ile !rtv mod/harita oylaması, harita önekine göre otomatik mod.",
+  "description": "kus/cs2-modded-server: 30+ oyun modu (Deathmatch, Retake, Surf, Bhop, KZ, GunGame, 1v1, Saklambaç...). Mod; panelden veya yetkililerin !mode komutuyla değişir, oyuncu oylamasıyla değişmez.",
   "game": "cs2",
-  "version": "2026.11.28",
+  "version": "2026.11.29",
   "author": "gpanel",
   "steam": {
     "app_id": 730,
@@ -88,6 +88,17 @@
     },
     {
       "op": "gameinfo_metamod"
+    },
+    {
+      "op": "json_set",
+      "path": "game/csgo/addons/counterstrikesharp/configs/plugins/GameModeManager/GameModeManager.json",
+      "set": {
+        "RTV.IncludeModes": false,
+        "Votes.GameModes": false,
+        "Rotation.ModeRotation": false,
+        "Rotation.ModeSchedules": false
+      },
+      "optional": true
     },
     {
       "op": "mkdir",
@@ -178,9 +189,357 @@
   },
   "modes": {
     "type": "gamemodemanager",
-    "file": "addons/counterstrikesharp/configs/plugins/GameModeManager/GameModeManager.json"
+    "file": "addons/counterstrikesharp/configs/plugins/GameModeManager/GameModeManager.json",
+    "default": "Casual",
+    "list": [
+      {
+        "name": "Gun Game",
+        "label": "Gun Game",
+        "config": "gg.cfg",
+        "map": "ar_pool_day",
+        "map_groups": [
+          "mg_gg"
+        ],
+        "group": "Eğlence"
+      },
+      {
+        "name": "Deathmatch",
+        "label": "Deathmatch",
+        "config": "deathmatch.cfg",
+        "map": "de_dust2",
+        "map_groups": [
+          "mg_dm"
+        ],
+        "group": "Klasik"
+      },
+      {
+        "name": "Competitive",
+        "label": "Rekabetçi",
+        "config": "comp.cfg",
+        "map": "de_inferno",
+        "map_groups": [
+          "mg_comp"
+        ],
+        "group": "Klasik"
+      },
+      {
+        "name": "Wingman",
+        "label": "Wingman",
+        "config": "wingman.cfg",
+        "map": "de_nuke",
+        "map_groups": [
+          "mg_wingman"
+        ],
+        "group": "Klasik"
+      },
+      {
+        "name": "Rush",
+        "label": "Rush",
+        "config": "rush.cfg",
+        "map": "rush_001",
+        "map_groups": [
+          "mg_rush"
+        ],
+        "group": "Klasik"
+      },
+      {
+        "name": "Practice Mode",
+        "label": "Antrenman",
+        "config": "prac.cfg",
+        "map": "de_dust2",
+        "map_groups": [
+          "mg_comp"
+        ],
+        "group": "Antrenman"
+      },
+      {
+        "name": "Prefire",
+        "label": "Prefire",
+        "config": "prefire.cfg",
+        "map": "de_inferno",
+        "map_groups": [
+          "mg_prefire"
+        ],
+        "group": "Antrenman"
+      },
+      {
+        "name": "Retakes",
+        "label": "Retake",
+        "config": "retake.cfg",
+        "map": "de_dust2",
+        "map_groups": [
+          "mg_retake"
+        ],
+        "group": "Klasik"
+      },
+      {
+        "name": "Executes",
+        "label": "Executes",
+        "config": "executes.cfg",
+        "map": "de_mirage",
+        "map_groups": [
+          "mg_executes"
+        ],
+        "group": "Klasik"
+      },
+      {
+        "name": "Awp Only",
+        "label": "Sadece AWP",
+        "config": "awp.cfg",
+        "map": "3142070597",
+        "map_groups": [
+          "mg_awp"
+        ],
+        "group": "Antrenman"
+      },
+      {
+        "name": "1v1 Arenas",
+        "label": "1v1 Arena",
+        "config": "1v1.cfg",
+        "map": "3070253400",
+        "map_groups": [
+          "mg_1v1"
+        ],
+        "group": "Antrenman"
+      },
+      {
+        "name": "Aim",
+        "label": "Aim",
+        "config": "aim.cfg",
+        "map": "3084291314",
+        "map_groups": [
+          "mg_aim"
+        ],
+        "group": "Antrenman"
+      },
+      {
+        "name": "Bhop",
+        "label": "Bhop",
+        "config": "bhop.cfg",
+        "map": "3088973190",
+        "map_groups": [
+          "mg_bhop"
+        ],
+        "group": "Hareket"
+      },
+      {
+        "name": "Surf",
+        "label": "Surf",
+        "config": "surf.cfg",
+        "map": "3082548297",
+        "map_groups": [
+          "mg_surf"
+        ],
+        "group": "Hareket"
+      },
+      {
+        "name": "Kreedz Climbing",
+        "label": "KZ",
+        "config": "kz.cfg",
+        "map": "3086304337",
+        "map_groups": [
+          "mg_kz"
+        ],
+        "group": "Hareket"
+      },
+      {
+        "name": "Capture The Flag",
+        "label": "Bayrak Kapmaca",
+        "config": "ctf.cfg",
+        "map": "3555531615",
+        "map_groups": [
+          "mg_ctf"
+        ],
+        "group": "Eğlence"
+      },
+      {
+        "name": "Hide N Seek",
+        "label": "Saklambaç",
+        "config": "hns.cfg",
+        "map": "3348038890",
+        "map_groups": [
+          "mg_hns"
+        ],
+        "group": "Eğlence"
+      },
+      {
+        "name": "Soccer",
+        "label": "Futbol",
+        "config": "soccer.cfg",
+        "map": "3238565662",
+        "map_groups": [
+          "mg_soccer"
+        ],
+        "group": "Eğlence"
+      },
+      {
+        "name": "Course",
+        "label": "Parkur",
+        "config": "course.cfg",
+        "map": "3070455802",
+        "map_groups": [
+          "mg_course"
+        ],
+        "group": "Hareket"
+      },
+      {
+        "name": "Deathrun",
+        "label": "Deathrun",
+        "config": "deathrun.cfg",
+        "map": "3164611860",
+        "map_groups": [
+          "mg_deathrun"
+        ],
+        "group": "Hareket"
+      },
+      {
+        "name": "Minigames",
+        "label": "Mini Oyunlar",
+        "config": "minigames.cfg",
+        "map": "3082120895",
+        "map_groups": [
+          "mg_minigames"
+        ],
+        "group": "Eğlence"
+      },
+      {
+        "name": "ScoutzKnivez",
+        "label": "ScoutzKnivez",
+        "config": "scoutzknivez.cfg",
+        "map": "3073929825",
+        "map_groups": [
+          "mg_scoutzknivez"
+        ],
+        "group": "Eğlence"
+      },
+      {
+        "name": "One In The Chamber",
+        "label": "Tek Kurşun",
+        "config": "oitc.cfg",
+        "map": "ar_pool_day",
+        "map_groups": [
+          "mg_gg"
+        ],
+        "group": "Eğlence"
+      },
+      {
+        "name": "Battle Ball",
+        "label": "Battle Ball",
+        "config": "battle.cfg",
+        "map": "3280650663",
+        "map_groups": [
+          "mg_battle"
+        ],
+        "group": "Eğlence"
+      },
+      {
+        "name": "Battle Royale",
+        "label": "Battle Royale",
+        "config": "br.cfg",
+        "map": "3462095803",
+        "map_groups": [
+          "mg_battleroyale"
+        ],
+        "group": "Eğlence"
+      },
+      {
+        "name": "Casual",
+        "label": "Normal",
+        "config": "casual.cfg",
+        "map": "de_dust2",
+        "map_groups": [
+          "mg_active",
+          "mg_comp"
+        ],
+        "group": "Klasik"
+      },
+      {
+        "name": "Casual (1.6)",
+        "label": "Normal (1.6)",
+        "config": "casual-1.6.cfg",
+        "map": "3201205818",
+        "map_groups": [
+          "mg_casual-1.6"
+        ],
+        "group": "Klasik"
+      },
+      {
+        "name": "Competitive 45°",
+        "label": "Rekabetçi 45°",
+        "config": "45.cfg",
+        "map": "3276886893",
+        "map_groups": [
+          "mg_45"
+        ],
+        "group": "Klasik"
+      },
+      {
+        "name": "Competitive (Valve)",
+        "label": "Rekabetçi (Valve)",
+        "config": "valve-competitive.cfg",
+        "map": "de_dust2",
+        "map_groups": [
+          "mg_valve_competitive"
+        ],
+        "group": "Valve"
+      },
+      {
+        "name": "Deathmatch FFA (Valve)",
+        "label": "Deathmatch FFA (Valve)",
+        "config": "valve-deathmatch-freeforall.cfg",
+        "map": "de_dust2",
+        "map_groups": [
+          "mg_valve_deathmatch"
+        ],
+        "group": "Valve"
+      },
+      {
+        "name": "Arms Race (Valve)",
+        "label": "Silah Yarışı (Valve)",
+        "config": "valve-armsrace.cfg",
+        "map": "ar_pool_day",
+        "map_groups": [
+          "mg_valve_arms_race"
+        ],
+        "group": "Valve"
+      },
+      {
+        "name": "Wingman (Valve)",
+        "label": "Wingman (Valve)",
+        "config": "valve-wingman.cfg",
+        "map": "de_nuke",
+        "map_groups": [
+          "mg_valve_wingman"
+        ],
+        "group": "Valve"
+      },
+      {
+        "name": "Rush (Valve)",
+        "label": "Rush (Valve)",
+        "config": "valve-rush.cfg",
+        "map": "rush_001",
+        "map_groups": [
+          "mg_rush"
+        ],
+        "group": "Valve"
+      },
+      {
+        "name": "Retakes (Valve)",
+        "label": "Retake (Valve)",
+        "config": "valve-retake.cfg",
+        "map": "de_dust2",
+        "map_groups": [
+          "mg_valve_retakes"
+        ],
+        "group": "Valve"
+      }
+    ]
   },
   "custom_files": [
+    {
+      "path": "cfg/custom_all.cfg",
+      "content": "// Panel: tüm modlar için ek ayarlar\nsv_tags \"{{TAGS}}\"\n"
+    },
     {
       "path": "cfg/on_boot.cfg",
       "content": "// Panel: açılışta varsayılan mod\nexec_after_delay 20 \"exec casual.cfg\"\necho \"on_boot.cfg executed\"\n"
