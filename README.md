@@ -11,3 +11,6 @@ paketlere atar, müşteri sunucu kurarken tarif seçer. Format: `espor-panel/doc
 - Kabuk komutu çalıştıran adım yoktur; yalnız `steamcmd, download (https), extract, copy, move, delete, mkdir, write, gameinfo_metamod, chmod`.
 - Tüm yollar sunucu dizinine görelidir; `..` ve mutlak yol reddedilir.
 - Yeni tarif eklerken `version` alanını güncelleyin; panel sürüm değişikliğini "güncelleme var" olarak gösterir.
+
+## assets/
+- `PanelBridge/`: panelin canlı oyuncu listesi için CounterStrikeSharp eklentisi (kaynak: gpanel deposu `cs2-plugin/PanelBridge`). 5 sn'de bir `persist/panel/players.json` yazar.

@@ -4,7 +4,7 @@
   "name": "CS2 — kus Mod Paketi",
   "description": "kus/cs2-modded-server: 30+ oyun modu (Deathmatch, Retake, Surf, Bhop, KZ, GunGame, 1v1, Saklambaç...). Mod; panelden veya yetkililerin !mode komutuyla değişir, oyuncu oylamasıyla değişmez.",
   "game": "cs2",
-  "version": "2026.11.29",
+  "version": "2026.11.29.2",
   "author": "gpanel",
   "steam": {
     "app_id": 730,
@@ -103,6 +103,23 @@
     {
       "op": "mkdir",
       "paths": [
+        "game/csgo/addons/counterstrikesharp/plugins/PanelBridge",
+        "persist/panel"
+      ]
+    },
+    {
+      "op": "download",
+      "url": "https://raw.githubusercontent.com/bburakguldogan/gpanel-recipes/main/assets/PanelBridge/PanelBridge.dll",
+      "to": "game/csgo/addons/counterstrikesharp/plugins/PanelBridge/PanelBridge.dll"
+    },
+    {
+      "op": "download",
+      "url": "https://raw.githubusercontent.com/bburakguldogan/gpanel-recipes/main/assets/PanelBridge/PanelBridge.deps.json",
+      "to": "game/csgo/addons/counterstrikesharp/plugins/PanelBridge/PanelBridge.deps.json"
+    },
+    {
+      "op": "mkdir",
+      "paths": [
         "custom_files",
         "persist"
       ]
@@ -184,7 +201,8 @@
       "CS2-SimpleAdmin",
       "CS2_ExecAfter",
       "MapConfigurator",
-      "WASDMenuAPI"
+      "WASDMenuAPI",
+      "PanelBridge"
     ]
   },
   "modes": {
